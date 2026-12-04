@@ -53,3 +53,5 @@ python scripts/matrix_power.py 5
 - $n = 0$ returns the identity matrix. A negative $n$ is rejected.
 
 Check: the top-left entry of $A^2$ is $\frac{1}{2} \cdot \frac{1}{4} + \frac{1}{3} \cdot \frac{1}{6} = \frac{1}{8} + \frac{1}{18} \approx 0.1806$, which matches the script's output.
+
+A function-by-function explanation of every script is in [scripts.md](scripts.md).

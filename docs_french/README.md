@@ -53,3 +53,5 @@ python scripts/matrix_power.py 5
 - $n = 0$ renvoie la matrice identité. Un $n$ négatif est refusé.
 
 Vérification : le coefficient en haut à gauche de $A^2$ vaut $\frac{1}{2} \cdot \frac{1}{4} + \frac{1}{3} \cdot \frac{1}{6} = \frac{1}{8} + \frac{1}{18} \approx 0{,}1806$, ce qui correspond à la sortie du script.
+
+Une explication détaillée de chaque script, fonction par fonction, se trouve dans [scripts.md](scripts.md).

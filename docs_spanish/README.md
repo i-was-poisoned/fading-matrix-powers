@@ -53,3 +53,5 @@ python scripts/matrix_power.py 5
 - $n = 0$ devuelve la matriz identidad. Un $n$ negativo se rechaza.
 
 Comprobación: la entrada superior izquierda de $A^2$ es $\frac{1}{2} \cdot \frac{1}{4} + \frac{1}{3} \cdot \frac{1}{6} = \frac{1}{8} + \frac{1}{18} \approx 0{,}1806$, que coincide con la salida del script.
+
+Una explicación detallada de cada script, función por función, está en [scripts.md](scripts.md).

@@ -16,3 +16,21 @@ A = \begin{pmatrix}
 ```
 
 **Goal:** describe the behaviour of $A^k$ as $k$ increases indefinitely, that is, as $k \to +\infty$.
+
+## How to run the project
+
+You need Python 3. No extra packages are required.
+
+Run the script [scripts/matrix_power.py](scripts/matrix_power.py) from the project folder and choose a non-negative integer $n$. The script prints $A^n$:
+
+```
+python scripts/matrix_power.py 1
+python scripts/matrix_power.py 5
+python scripts/matrix_power.py 10
+python scripts/matrix_power.py 50
+python scripts/matrix_power.py 100
+```
+
+Run it again with a larger $n$ each time and compare the outputs to see how the entries of $A^n$ change as $n$ grows.
+
+A function-by-function explanation of the script is available in [English](docs_english/scripts.md), [French](docs_french/scripts.md) and [Spanish](docs_spanish/scripts.md).

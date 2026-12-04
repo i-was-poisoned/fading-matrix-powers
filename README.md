@@ -1,5 +1,4 @@
 # fading-matrix-powers
-Exploring a matrix whose powers A^k converge to the zero matrix as k → ∞.
 
 The definitions used here (square matrices, the identity matrix, matrix powers) are in [definitions/matrices.md](definitions/matrices.md).
 

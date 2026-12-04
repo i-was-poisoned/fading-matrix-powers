@@ -7,10 +7,12 @@ Cette page explique chaque script du dossier [scripts/](../scripts/), fonction p
 Calcule $A^n$ pour la matrice $A$ du problème et un entier $n \geq 0$ choisi par l'utilisateur.
 
 ```
-python scripts/matrix_power.py <n>
+python scripts/matrix_power.py
 ```
 
-Il n'utilise que la bibliothèque standard de Python. En plus de `sys` (qui sert à lire l'argument de la ligne de commande), il importe seulement `Fraction` depuis le module `fractions`.
+Une fois lancé, le script demande $n$.
+
+Il n'utilise que la bibliothèque standard de Python. Le seul import est `Fraction`, depuis le module `fractions`.
 
 ### La matrice `A`
 
@@ -91,39 +93,59 @@ La notation scientifique est utilisée parce que les coefficients peuvent deveni
 
 Remarque : Python affiche les décimaux avec un point, pas une virgule.
 
+### `ask_n()`
+
+```python
+def ask_n():
+    while True:
+        answer = input("Choose n (a non-negative integer): ").strip()
+        try:
+            n = int(answer)
+        except ValueError:
+            print(f"'{answer}' is not an integer, please try again.")
+            continue
+        if n < 0:
+            print("n must be non-negative, please try again.")
+            continue
+        return n
+```
+
+Demande à l'utilisateur de saisir $n$ et le renvoie sous forme d'entier :
+
+1. `input(...)` affiche la question et attend que l'utilisateur tape une réponse et appuie sur Entrée. `.strip()` enlève les espaces superflus autour.
+2. `int(answer)` convertit le texte en entier. Si cela échoue (par exemple si l'utilisateur a tapé `abc` ou `2.5`), elle affiche un message et `continue` revient au début de la boucle pour redemander.
+3. Si l'entier est négatif, elle affiche un message et redemande, car les puissances négatives ne sont pas traitées.
+4. Sinon, elle renvoie `n`.
+
+Grâce à la boucle `while True`, la fonction redemande tant qu'elle n'obtient pas une réponse valide.
+
 ### `main()`
 
 ```python
 def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(1)
-    try:
-        n = int(sys.argv[1])
-        if n < 0:
-            raise ValueError
-    except ValueError:
-        print("n must be a non-negative integer, for example: python matrix_power.py 5")
-        sys.exit(1)
-
+    n = ask_n()
     print(f"A^{n} =")
     print_matrix(power(A, n))
 ```
 
-Le point d'entrée lorsque le script est lancé depuis la ligne de commande :
+Le point d'entrée lorsque le script est lancé :
 
-1. Elle vérifie qu'un seul argument a été donné. Sinon, elle affiche le mode d'emploi (la docstring en haut du fichier) et s'arrête.
-2. Elle convertit l'argument en entier `n`. Si l'argument n'est pas un entier ou s'il est négatif, elle affiche un message d'erreur et s'arrête.
-3. Elle calcule `power(A, n)` et affiche le résultat avec `print_matrix`.
+1. Elle demande $n$ avec `ask_n()`.
+2. Elle calcule `power(A, n)` et affiche le résultat avec `print_matrix`.
 
 Les dernières lignes `if __name__ == "__main__": main()` font que `main()` ne s'exécute que lorsque le fichier est lancé directement, et pas lorsqu'un autre script importe ses fonctions.
 
 ### Exemple
 
 ```
-$ python scripts/matrix_power.py 2
+$ python scripts/matrix_power.py
+Choose n (a non-negative integer): abc
+'abc' is not an integer, please try again.
+Choose n (a non-negative integer): 2
 A^2 =
   1.805556e-01    4.761905e-02    1.000000e-01
   3.333333e-02    1.535714e-01    8.333333e-02
   3.571429e-02    8.333333e-02    8.412698e-02
 ```
+
+Les messages du script sont en anglais.

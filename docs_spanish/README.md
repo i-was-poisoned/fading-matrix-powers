@@ -45,9 +45,10 @@ $A$ es cuadrada y $k$ es un entero positivo, así que $A^k$ es simplemente el pr
 El script [scripts/matrix_power.py](../scripts/matrix_power.py) calcula $A^n$ para cualquier entero $n \geq 0$:
 
 ```
-python scripts/matrix_power.py 5
+python scripts/matrix_power.py
 ```
 
+- Pide $n$ una vez en ejecución. Si la respuesta no es un entero mayor o igual que 0, la vuelve a pedir.
 - Sigue la definición: parte de $I_3$ y multiplica por $A$ un total de $n$ veces.
 - Guarda $A$ como fracciones exactas, así que no se acumulan errores de redondeo. Los resultados se muestran en decimal.
 - $n = 0$ devuelve la matriz identidad. Un $n$ negativo se rechaza.

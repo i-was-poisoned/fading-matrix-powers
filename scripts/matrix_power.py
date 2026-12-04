@@ -1,13 +1,11 @@
 """Compute A^n for the problem matrix A, using the definition A^n = A * A^(n-1).
 
 Usage:
-    python matrix_power.py <n>
+    python matrix_power.py
 
-Example:
-    python matrix_power.py 5
+The script asks for n once it is running, then prints A^n.
 """
 
-import sys
 from fractions import Fraction
 
 # The matrix A from the problem statement (exact fractions).
@@ -48,18 +46,23 @@ def print_matrix(M):
         print("  ".join(f"{float(x):>14.6e}" for x in row))
 
 
-def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(1)
-    try:
-        n = int(sys.argv[1])
+def ask_n():
+    """Ask the user for n until they enter a non-negative integer."""
+    while True:
+        answer = input("Choose n (a non-negative integer): ").strip()
+        try:
+            n = int(answer)
+        except ValueError:
+            print(f"'{answer}' is not an integer, please try again.")
+            continue
         if n < 0:
-            raise ValueError
-    except ValueError:
-        print("n must be a non-negative integer, for example: python matrix_power.py 5")
-        sys.exit(1)
+            print("n must be non-negative, please try again.")
+            continue
+        return n
 
+
+def main():
+    n = ask_n()
     print(f"A^{n} =")
     print_matrix(power(A, n))
 

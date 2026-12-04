@@ -20,16 +20,22 @@ A = \begin{pmatrix}
 
 You need Python 3. No extra packages are required.
 
-Run the script [scripts/matrix_power.py](scripts/matrix_power.py) from the project folder and choose a non-negative integer $n$. The script prints $A^n$:
+From the project folder, run the scripts in the order below. Each script asks for its input once it is running.
+
+### 1. `matrix_power.py`
 
 ```
-python scripts/matrix_power.py 1
-python scripts/matrix_power.py 5
-python scripts/matrix_power.py 10
-python scripts/matrix_power.py 50
-python scripts/matrix_power.py 100
+python scripts/matrix_power.py
 ```
 
-Run it again with a larger $n$ each time and compare the outputs to see how the entries of $A^n$ change as $n$ grows.
+The script asks you to choose a non-negative integer $n$, then prints $A^n$:
 
-A function-by-function explanation of the script is available in [English](docs_english/scripts.md), [French](docs_french/scripts.md) and [Spanish](docs_spanish/scripts.md).
+```
+Choose n (a non-negative integer): 5
+A^5 =
+...
+```
+
+Run it several times, choosing a larger $n$ each time (for example 1, 5, 10, 50, 100), and compare the outputs to see how the entries of $A^n$ change as $n$ grows.
+
+A function-by-function explanation of the scripts is available in [English](docs_english/scripts.md), [French](docs_french/scripts.md) and [Spanish](docs_spanish/scripts.md).

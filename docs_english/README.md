@@ -45,9 +45,10 @@ $A$ is square and $k$ is a positive integer, so $A^k$ is simply the product of $
 The script [scripts/matrix_power.py](../scripts/matrix_power.py) computes $A^n$ for any non-negative integer $n$:
 
 ```
-python scripts/matrix_power.py 5
+python scripts/matrix_power.py
 ```
 
+- It asks for $n$ once it is running. If the answer is not a non-negative integer, it asks again.
 - It follows the definition: it starts from $I_3$ and multiplies by $A$ a total of $n$ times.
 - It stores $A$ as exact fractions, so no rounding errors build up. The results are printed as decimals.
 - $n = 0$ returns the identity matrix. A negative $n$ is rejected.

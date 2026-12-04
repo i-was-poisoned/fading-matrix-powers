@@ -45,9 +45,10 @@ $A$ est carrée et $k$ est un entier positif, donc $A^k$ est simplement le produ
 Le script [scripts/matrix_power.py](../scripts/matrix_power.py) calcule $A^n$ pour tout entier $n \geq 0$ :
 
 ```
-python scripts/matrix_power.py 5
+python scripts/matrix_power.py
 ```
 
+- Il demande $n$ une fois lancé. Si la réponse n'est pas un entier positif ou nul, il la redemande.
 - Il suit la définition : il part de $I_3$ et multiplie par $A$ au total $n$ fois.
 - Il stocke $A$ sous forme de fractions exactes, donc aucune erreur d'arrondi ne s'accumule. Les résultats sont affichés en décimal.
 - $n = 0$ renvoie la matrice identité. Un $n$ négatif est refusé.

@@ -56,3 +56,61 @@ python scripts/matrix_power.py
 Vérification : le coefficient en haut à gauche de $A^2$ vaut $\frac{1}{2} \cdot \frac{1}{4} + \frac{1}{3} \cdot \frac{1}{6} = \frac{1}{8} + \frac{1}{18} \approx 0{,}1806$, ce qui correspond à la sortie du script.
 
 Une explication détaillée de chaque script, fonction par fonction, se trouve dans [scripts.md](scripts.md).
+
+## 5. Observations numériques
+
+Sortie de `scripts/matrix_power.py` pour quelques valeurs de $n$ :
+
+**$n = 0$ : la matrice identité $I_3$**
+
+```
+A^0 =
+  1.000000e+00    0.000000e+00    0.000000e+00
+  0.000000e+00    1.000000e+00    0.000000e+00
+  0.000000e+00    0.000000e+00    1.000000e+00
+```
+
+**$n = 1$ : la matrice $A$ elle-même**
+
+```
+A^1 =
+  0.000000e+00    5.000000e-01    3.333333e-01
+  2.500000e-01    0.000000e+00    2.000000e-01
+  1.666667e-01    1.428571e-01    0.000000e+00
+```
+
+**$n = 2$**
+
+```
+A^2 =
+  1.805556e-01    4.761905e-02    1.000000e-01
+  3.333333e-02    1.535714e-01    8.333333e-02
+  3.571429e-02    8.333333e-02    8.412698e-02
+```
+
+**$n = 3$**
+
+```
+A^3 =
+  2.857143e-02    1.045635e-01    6.970899e-02
+  5.228175e-02    2.857143e-02    4.182540e-02
+  3.485450e-02    2.987528e-02    2.857143e-02
+```
+
+**$n = 10$**
+
+```
+A^10 =
+  5.449184e-04    6.497568e-04    5.986747e-04
+  3.479719e-04    4.794868e-04    4.157839e-04
+  2.646971e-04    3.547223e-04    3.110966e-04
+```
+
+**$n = 50$**
+
+```
+A^50 =
+  1.490760e-15    1.924893e-15    1.714238e-15
+  1.022582e-15    1.320374e-15    1.175876e-15
+  7.669146e-16    9.902520e-16    8.818815e-16
+```

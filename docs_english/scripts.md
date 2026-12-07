@@ -10,9 +10,22 @@ Computes $A^n$ for the problem matrix $A$ and a non-negative integer $n$ chosen 
 python scripts/matrix_power.py
 ```
 
-Once the script is running, it asks for $n$.
+Once the script is running, it asks for $n$, prints $A^n$ and saves it to `results/A_power_<n>.txt`.
 
-It uses only Python's standard library. The only import is `Fraction` from the `fractions` module.
+It uses only Python's standard library: `Fraction` from the `fractions` module, and `Path` from the `pathlib` module (to work with folders and files).
+
+### The folders `PROJECT_DIR` and `RESULTS_DIR`
+
+```python
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = PROJECT_DIR / "results"
+```
+
+- `Path(__file__)` is the path of the script itself, `scripts/matrix_power.py`. `.resolve()` turns it into a full path.
+- The first `.parent` is the `scripts/` folder, and the second `.parent` is the project folder.
+- `RESULTS_DIR` is the `results/` folder inside the project folder.
+
+Because these paths are computed from the script's own location, the results always go to the same `results/` folder, whichever folder you run the script from.
 
 ### The matrix `A`
 
@@ -79,17 +92,32 @@ Returns $M^n$, following the recursive definition $M^0 = I$ and $M^k = M \cdot M
 
 If `n = 0` the loop does not run and the identity matrix is returned, as the definition requires.
 
-### `print_matrix(M)`
+### `format_matrix(M)`
 
 ```python
-def print_matrix(M):
-    for row in M:
-        print("  ".join(f"{float(x):>14.6e}" for x in row))
+def format_matrix(M):
+    return "\n".join("  ".join(f"{float(x):>14.6e}" for x in row) for row in M)
 ```
 
-Prints the matrix one row per line. Each exact `Fraction` is converted to a decimal (`float`) only for display, in scientific notation with 6 digits after the decimal point (for example `1.805556e-01` means $0.1805556$). The format `>14` right-aligns each number in a 14-character column so the columns line up.
+Returns the matrix as text, one row per line: the entries of a row are joined with spaces, and the rows are joined with line breaks (`\n`). Each exact `Fraction` is converted to a decimal (`float`) only for display, in scientific notation with 6 digits after the decimal point (for example `1.805556e-01` means $0.1805556$). The format `>14` right-aligns each number in a 14-character column so the columns line up.
 
 Scientific notation is used because the entries can become very small or very large, and plain decimals would show them badly.
+
+### `save_result(n, text)`
+
+```python
+def save_result(n, text):
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / f"A_power_{n}.txt"
+    path.write_text(text + "\n", encoding="utf-8")
+    return path
+```
+
+Saves a result to a text file and returns the file's path:
+
+1. `RESULTS_DIR.mkdir(exist_ok=True)` creates the `results/` folder if it doesn't exist yet. `exist_ok=True` means there's no error if it already exists.
+2. The file name contains $n$, for example `A_power_10.txt` for $n = 10$.
+3. `write_text` writes the text to the file. If the file already exists (the same $n$ was run before), it is overwritten with the new result, which is identical.
 
 ### `ask_n()`
 
@@ -122,14 +150,17 @@ Because of the `while True` loop, the function keeps asking until it gets a vali
 ```python
 def main():
     n = ask_n()
-    print(f"A^{n} =")
-    print_matrix(power(A, n))
+    text = f"A^{n} =\n" + format_matrix(power(A, n))
+    print(text)
+    path = save_result(n, text)
+    print(f"Saved to {path.relative_to(PROJECT_DIR).as_posix()}")
 ```
 
 The entry point when the script is run:
 
 1. It asks for $n$ with `ask_n()`.
-2. It computes `power(A, n)` and prints the result with `print_matrix`.
+2. It computes `power(A, n)`, turns it into text with `format_matrix` and prints it.
+3. It saves the same text with `save_result` and prints where the file was saved.
 
 The final lines `if __name__ == "__main__": main()` mean `main()` runs only when the file is executed directly, not when another script imports its functions.
 
@@ -144,4 +175,5 @@ A^2 =
   1.805556e-01    4.761905e-02    1.000000e-01
   3.333333e-02    1.535714e-01    8.333333e-02
   3.571429e-02    8.333333e-02    8.412698e-02
+Saved to results/A_power_2.txt
 ```

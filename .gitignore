@@ -1,0 +1,9 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Note: results/ is NOT ignored on purpose: the script's outputs are part of the project.

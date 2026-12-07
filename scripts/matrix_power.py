@@ -3,10 +3,16 @@
 Usage:
     python matrix_power.py
 
-The script asks for n once it is running, then prints A^n.
+The script asks for n once it is running, prints A^n, and saves it to
+results/A_power_<n>.txt in the project folder.
 """
 
 from fractions import Fraction
+from pathlib import Path
+
+# The project folder (the parent of scripts/) and the folder where results are saved.
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = PROJECT_DIR / "results"
 
 # The matrix A from the problem statement (exact fractions).
 A = [
@@ -40,10 +46,17 @@ def power(M, n):
     return result
 
 
-def print_matrix(M):
-    """Print a matrix with its entries as decimals."""
-    for row in M:
-        print("  ".join(f"{float(x):>14.6e}" for x in row))
+def format_matrix(M):
+    """Return a matrix as text, one row per line, with its entries as decimals."""
+    return "\n".join("  ".join(f"{float(x):>14.6e}" for x in row) for row in M)
+
+
+def save_result(n, text):
+    """Write text to results/A_power_<n>.txt and return the file's path."""
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / f"A_power_{n}.txt"
+    path.write_text(text + "\n", encoding="utf-8")
+    return path
 
 
 def ask_n():
@@ -63,8 +76,10 @@ def ask_n():
 
 def main():
     n = ask_n()
-    print(f"A^{n} =")
-    print_matrix(power(A, n))
+    text = f"A^{n} =\n" + format_matrix(power(A, n))
+    print(text)
+    path = save_result(n, text)
+    print(f"Saved to {path.relative_to(PROJECT_DIR).as_posix()}")
 
 
 if __name__ == "__main__":

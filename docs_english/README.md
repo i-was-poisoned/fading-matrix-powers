@@ -49,6 +49,7 @@ python scripts/matrix_power.py
 ```
 
 - It asks for $n$ once it is running. If the answer is not a non-negative integer, it asks again.
+- It saves each result to `results/A_power_<n>.txt`, in the [results/](../results/) folder of the project.
 - It follows the definition: it starts from $I_3$ and multiplies by $A$ a total of $n$ times.
 - It stores $A$ as exact fractions, so no rounding errors build up. The results are printed as decimals.
 - $n = 0$ returns the identity matrix. A negative $n$ is rejected.
@@ -59,7 +60,7 @@ A function-by-function explanation of every script is in [scripts.md](scripts.md
 
 ## 5. Numerical observations
 
-Output of `scripts/matrix_power.py` for a few values of $n$:
+Output of `scripts/matrix_power.py` for a few values of $n$. The same results are saved in the [results/](../results/) folder.
 
 **$n = 0$: the identity matrix $I_3$**
 

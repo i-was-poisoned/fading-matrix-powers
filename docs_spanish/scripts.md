@@ -10,9 +10,22 @@ Calcula $A^n$ para la matriz $A$ del problema y un entero $n \geq 0$ elegido por
 python scripts/matrix_power.py
 ```
 
-Una vez en ejecución, el script pide $n$.
+Una vez en ejecución, el script pide $n$, muestra $A^n$ y lo guarda en `results/A_power_<n>.txt`.
 
-Solo usa la biblioteca estándar de Python. El único import es `Fraction`, del módulo `fractions`.
+Solo usa la biblioteca estándar de Python: `Fraction`, del módulo `fractions`, y `Path`, del módulo `pathlib` (para trabajar con carpetas y archivos).
+
+### Las carpetas `PROJECT_DIR` y `RESULTS_DIR`
+
+```python
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = PROJECT_DIR / "results"
+```
+
+- `Path(__file__)` es la ruta del propio script, `scripts/matrix_power.py`. `.resolve()` la convierte en una ruta completa.
+- El primer `.parent` es la carpeta `scripts/`, y el segundo `.parent` es la carpeta del proyecto.
+- `RESULTS_DIR` es la carpeta `results/` dentro de la carpeta del proyecto.
+
+Como estas rutas se calculan a partir de la ubicación del script, los resultados siempre van a la misma carpeta `results/`, sea cual sea la carpeta desde la que se ejecute el script.
 
 ### La matriz `A`
 
@@ -79,19 +92,34 @@ Devuelve $M^n$ siguiendo la definición recursiva $M^0 = I$ y $M^k = M \cdot M^{
 
 Si `n = 0`, el bucle no se ejecuta y se devuelve la matriz identidad, tal como exige la definición.
 
-### `print_matrix(M)`
+### `format_matrix(M)`
 
 ```python
-def print_matrix(M):
-    for row in M:
-        print("  ".join(f"{float(x):>14.6e}" for x in row))
+def format_matrix(M):
+    return "\n".join("  ".join(f"{float(x):>14.6e}" for x in row) for row in M)
 ```
 
-Muestra la matriz, una fila por línea. Cada `Fraction` exacta se convierte a decimal (`float`) solo para mostrarla, en notación científica con 6 cifras decimales (por ejemplo, `1.805556e-01` significa $0{,}1805556$). El formato `>14` alinea cada número a la derecha en una columna de 14 caracteres para que las columnas queden alineadas.
+Devuelve la matriz como texto, una fila por línea: las entradas de una fila se separan con espacios, y las filas con saltos de línea (`\n`). Cada `Fraction` exacta se convierte a decimal (`float`) solo para mostrarla, en notación científica con 6 cifras decimales (por ejemplo, `1.805556e-01` significa $0{,}1805556$). El formato `>14` alinea cada número a la derecha en una columna de 14 caracteres para que las columnas queden alineadas.
 
 Se usa notación científica porque las entradas pueden volverse muy pequeñas o muy grandes, y los decimales normales las mostrarían mal.
 
 Nota: Python muestra los decimales con punto, no con coma.
+
+### `save_result(n, text)`
+
+```python
+def save_result(n, text):
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / f"A_power_{n}.txt"
+    path.write_text(text + "\n", encoding="utf-8")
+    return path
+```
+
+Guarda un resultado en un archivo de texto y devuelve la ruta del archivo:
+
+1. `RESULTS_DIR.mkdir(exist_ok=True)` crea la carpeta `results/` si todavía no existe. `exist_ok=True` evita un error si ya existe.
+2. El nombre del archivo contiene $n$, por ejemplo `A_power_10.txt` para $n = 10$.
+3. `write_text` escribe el texto en el archivo. Si el archivo ya existe (el mismo $n$ ya se calculó antes), se sustituye por el nuevo resultado, que es idéntico.
 
 ### `ask_n()`
 
@@ -124,14 +152,17 @@ Gracias al bucle `while True`, la función sigue preguntando hasta obtener una r
 ```python
 def main():
     n = ask_n()
-    print(f"A^{n} =")
-    print_matrix(power(A, n))
+    text = f"A^{n} =\n" + format_matrix(power(A, n))
+    print(text)
+    path = save_result(n, text)
+    print(f"Saved to {path.relative_to(PROJECT_DIR).as_posix()}")
 ```
 
 El punto de entrada cuando se ejecuta el script:
 
 1. Pide $n$ con `ask_n()`.
-2. Calcula `power(A, n)` y muestra el resultado con `print_matrix`.
+2. Calcula `power(A, n)`, lo convierte en texto con `format_matrix` y lo muestra.
+3. Guarda ese mismo texto con `save_result` y muestra dónde se guardó el archivo.
 
 Las últimas líneas `if __name__ == "__main__": main()` hacen que `main()` solo se ejecute cuando el archivo se lanza directamente, y no cuando otro script importa sus funciones.
 
@@ -146,6 +177,7 @@ A^2 =
   1.805556e-01    4.761905e-02    1.000000e-01
   3.333333e-02    1.535714e-01    8.333333e-02
   3.571429e-02    8.333333e-02    8.412698e-02
+Saved to results/A_power_2.txt
 ```
 
 Los mensajes del script están en inglés.

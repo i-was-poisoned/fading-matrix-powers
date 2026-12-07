@@ -10,9 +10,22 @@ Calcule $A^n$ pour la matrice $A$ du problème et un entier $n \geq 0$ choisi pa
 python scripts/matrix_power.py
 ```
 
-Une fois lancé, le script demande $n$.
+Une fois lancé, le script demande $n$, affiche $A^n$ et l'enregistre dans `results/A_power_<n>.txt`.
 
-Il n'utilise que la bibliothèque standard de Python. Le seul import est `Fraction`, depuis le module `fractions`.
+Il n'utilise que la bibliothèque standard de Python : `Fraction`, depuis le module `fractions`, et `Path`, depuis le module `pathlib` (pour manipuler les dossiers et les fichiers).
+
+### Les dossiers `PROJECT_DIR` et `RESULTS_DIR`
+
+```python
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+RESULTS_DIR = PROJECT_DIR / "results"
+```
+
+- `Path(__file__)` est le chemin du script lui-même, `scripts/matrix_power.py`. `.resolve()` le transforme en chemin complet.
+- Le premier `.parent` est le dossier `scripts/`, et le second `.parent` est le dossier du projet.
+- `RESULTS_DIR` est le dossier `results/` à l'intérieur du dossier du projet.
+
+Comme ces chemins sont calculés à partir de l'emplacement du script, les résultats vont toujours dans le même dossier `results/`, quel que soit le dossier depuis lequel on lance le script.
 
 ### La matrice `A`
 
@@ -79,19 +92,34 @@ Renvoie $M^n$ en suivant la définition récursive $M^0 = I$ et $M^k = M \cdot M
 
 Si `n = 0`, la boucle ne s'exécute pas et la matrice identité est renvoyée, comme l'exige la définition.
 
-### `print_matrix(M)`
+### `format_matrix(M)`
 
 ```python
-def print_matrix(M):
-    for row in M:
-        print("  ".join(f"{float(x):>14.6e}" for x in row))
+def format_matrix(M):
+    return "\n".join("  ".join(f"{float(x):>14.6e}" for x in row) for row in M)
 ```
 
-Affiche la matrice, une ligne par ligne de texte. Chaque `Fraction` exacte est convertie en décimal (`float`) uniquement pour l'affichage, en notation scientifique avec 6 chiffres après la virgule (par exemple `1.805556e-01` signifie $0{,}1805556$). Le format `>14` aligne chaque nombre à droite dans une colonne de 14 caractères pour que les colonnes soient alignées.
+Renvoie la matrice sous forme de texte, une ligne par ligne de texte : les coefficients d'une ligne sont séparés par des espaces, et les lignes sont séparées par des retours à la ligne (`\n`). Chaque `Fraction` exacte est convertie en décimal (`float`) uniquement pour l'affichage, en notation scientifique avec 6 chiffres après la virgule (par exemple `1.805556e-01` signifie $0{,}1805556$). Le format `>14` aligne chaque nombre à droite dans une colonne de 14 caractères pour que les colonnes soient alignées.
 
 La notation scientifique est utilisée parce que les coefficients peuvent devenir très petits ou très grands, et des décimaux ordinaires les afficheraient mal.
 
 Remarque : Python affiche les décimaux avec un point, pas une virgule.
+
+### `save_result(n, text)`
+
+```python
+def save_result(n, text):
+    RESULTS_DIR.mkdir(exist_ok=True)
+    path = RESULTS_DIR / f"A_power_{n}.txt"
+    path.write_text(text + "\n", encoding="utf-8")
+    return path
+```
+
+Enregistre un résultat dans un fichier texte et renvoie le chemin du fichier :
+
+1. `RESULTS_DIR.mkdir(exist_ok=True)` crée le dossier `results/` s'il n'existe pas encore. `exist_ok=True` évite une erreur s'il existe déjà.
+2. Le nom du fichier contient $n$, par exemple `A_power_10.txt` pour $n = 10$.
+3. `write_text` écrit le texte dans le fichier. Si le fichier existe déjà (le même $n$ a déjà été calculé), il est remplacé par le nouveau résultat, qui est identique.
 
 ### `ask_n()`
 
@@ -124,14 +152,17 @@ Grâce à la boucle `while True`, la fonction redemande tant qu'elle n'obtient p
 ```python
 def main():
     n = ask_n()
-    print(f"A^{n} =")
-    print_matrix(power(A, n))
+    text = f"A^{n} =\n" + format_matrix(power(A, n))
+    print(text)
+    path = save_result(n, text)
+    print(f"Saved to {path.relative_to(PROJECT_DIR).as_posix()}")
 ```
 
 Le point d'entrée lorsque le script est lancé :
 
 1. Elle demande $n$ avec `ask_n()`.
-2. Elle calcule `power(A, n)` et affiche le résultat avec `print_matrix`.
+2. Elle calcule `power(A, n)`, le transforme en texte avec `format_matrix` et l'affiche.
+3. Elle enregistre ce même texte avec `save_result` et affiche l'emplacement du fichier.
 
 Les dernières lignes `if __name__ == "__main__": main()` font que `main()` ne s'exécute que lorsque le fichier est lancé directement, et pas lorsqu'un autre script importe ses fonctions.
 
@@ -146,6 +177,7 @@ A^2 =
   1.805556e-01    4.761905e-02    1.000000e-01
   3.333333e-02    1.535714e-01    8.333333e-02
   3.571429e-02    8.333333e-02    8.412698e-02
+Saved to results/A_power_2.txt
 ```
 
 Les messages du script sont en anglais.

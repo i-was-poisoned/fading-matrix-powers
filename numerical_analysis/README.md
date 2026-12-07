@@ -368,7 +368,9 @@ What has to be proved is that $A^k$ tends to the zero matrix, that is, every ent
 
 ### The idea: bound the entries
 
-Let $m_k$ be the largest entry of $A^k$. The plan is to find a number $x$ with $0 \leq x < 1$ such that every multiplication $A^k = A^{k-1} \cdot A$ shrinks the largest entry by at least the factor $x$:
+Let $m_k$ be the largest entry of $A^k$. Every entry of $A^k$ is between $0$ and $m_k$, so if $m_k$ tends to $0$, all the entries are squeezed to $0$ with it: one number to control instead of nine. Focusing on the largest entry is therefore a strategy we choose. It is not a fact we know yet, and it still has to be proved for $A$.
+
+The plan is to find a number $x$ with $0 \leq x < 1$ such that, at every multiplication $A^k = A^{k-1} \cdot A$, the new largest entry is at most $x$ times the previous one:
 
 ```math
 m_k \leq x \, m_{k-1} \quad \text{for every } k \geq 2
@@ -382,10 +384,9 @@ m_k \leq x \, m_{k-1} \leq x^2 \, m_{k-2} \leq \cdots \leq x^{k-1} \, m_1
 
 and since $0 \leq x < 1$, $x^{k-1} \to 0$. Every entry of $A^k$ is between $0$ and $m_k$, so every entry tends to $0$.
 
-Three points matter in how this is stated:
+Two points matter in how this is stated:
 
-- **"At least" the factor $x$, not "at most".** The new largest entry is at most $x$ times the previous one. Shrinking by "at most" a factor would allow the entries to barely shrink at all.
-- **The bound is on the largest entry, not on each entry.** A single entry can grow from one power to the next: $(1, 2)$ grew from $A^2$ to $A^3$, and $(1, 1)$ and $(2, 2)$ grew from $A^3$ to $A^4$. What must not grow is the largest entry, and it must shrink by the factor $x$.
+- **The bound is on the largest entry, not on each entry.** A single entry can grow from one power to the next: $(1, 2)$ grew from $A^2$ to $A^3$, and $(1, 1)$ and $(2, 2)$ grew from $A^3$ to $A^4$. This does not matter: an entry that grows is still at most the new largest entry $m_k$, which is itself at most $x \, m_{k-1}$. What must not grow is the largest entry.
 - **$x$ must be the same at every step.** If the factor depended on $k$ and got closer and closer to $1$, the entries could shrink less and less and stop short of $0$.
 
 ### Next step

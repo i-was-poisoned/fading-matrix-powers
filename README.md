@@ -26,7 +26,7 @@ Read the folders in this order. Each step builds on the previous one.
 
 ## Result
 
-$A^k$ tends to the zero matrix as $k \to +\infty$. The largest entry of $A^k$ is at most $\tfrac12 \left(\tfrac{9}{14}\right)^{k-1}$, which tends to $0$. The full argument is in [proof/](proof/).
+$A^k$ tends to the zero matrix as $k \to +\infty$. The largest entry of $A^k$ is at most $\frac{12}{7}\left(\frac{9}{14}\right)^{k-1}$, which tends to $0$. The full argument is in [proof/](proof/).
 
 ## How to run the script
 
@@ -34,13 +34,13 @@ You need Python 3. No extra packages are required.
 
 From the project folder, run:
 
-```
+```bash
 python scripts/matrix_power.py
 ```
 
 The script asks you to choose a non-negative integer $n$, then prints $A^n$ and saves it to `results/A_power_<n>.txt`:
 
-```
+```text
 Choose n (a non-negative integer): 5
 A^5 =
 ...
@@ -54,7 +54,7 @@ Run it several times, choosing a larger $n$ each time (for example 1, 5, 10, 50,
 The whole project is also explained, in the same reading order, in:
 
 - **English:** [docs_english/](docs_english/)
-- **Français :** [docs_french/](docs_french/)
+- **Français:** [docs_french/](docs_french/)
 - **Español:** [docs_spanish/](docs_spanish/)
 
 Each of these folders also explains the script function by function (`scripts.md`).
@@ -62,5 +62,5 @@ Each of these folders also explains the script function by function (`scripts.md
 ## Sources and acknowledgements
 
 - **Howard Anton and Chris Rorres**, *Elementary Linear Algebra*, used as a linear algebra reference.
-- [Matrix multiplication calculator](https://matrix.reshish.com/matrix-multiplication/), used for the matrix $A^4$ calculation checked in [numerical_analysis/](numerical_analysis/).
-- AI assistance was used to improve styling and wording and to suggest a few hints. The mathematical ideas and conclusions are the author's own, and the resulting calculations and proof should be checked independently.
+- [Matrix multiplication calculator](https://matrix.resishish.com/matrix-multiplication/), used for the matrix $A^4$ calculation checked in [numerical_analysis/](numerical_analysis/).
+- AI assistance was used to improve styling and wording and suggest a few hints. The mathematical ideas and conclusions are my own.

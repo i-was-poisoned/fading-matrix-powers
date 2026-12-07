@@ -1,6 +1,6 @@
 # Numerical analysis
 
-This page works through the numbers by hand, in order: first it computes $A^2 = A \cdot A$ entry by entry with exact fractions, then it compares the entries of $A$ and $A^2$.
+This page works through the numbers by hand, in order, with exact fractions: first it computes $A^2 = A \cdot A$ entry by entry and compares it with $A$, then it computes $A^3 = A^2 \cdot A$ entry by entry and compares it with $A^2$.
 
 ## 1. The rule
 
@@ -174,6 +174,156 @@ So every diagonal entry of $A^2$ is a sum of positive numbers, and is therefore 
 
 Note that the entries of $A$ are **nonnegative** (the diagonal entries are $0$), not all positive. Only the off-diagonal entries are positive, and those are the ones that make the diagonal of $A^2$ positive.
 
-## 5. Sources
+## 5. The rule for $A^3 = A^2 \cdot A$
+
+$A^3$ is computed from the result of section 3: $A^3 = A^2 \cdot A$. Write the entries of $A^2$ as $b_{ij}$:
+
+```math
+A^2 = \begin{pmatrix} b_{11} & b_{12} & b_{13} \\ b_{21} & b_{22} & b_{23} \\ b_{31} & b_{32} & b_{33} \end{pmatrix}
+  = \begin{pmatrix} \tfrac{13}{72} & \tfrac{1}{21} & \tfrac{1}{10} \\ \tfrac{1}{30} & \tfrac{43}{280} & \tfrac{1}{12} \\ \tfrac{1}{28} & \tfrac{1}{12} & \tfrac{53}{630} \end{pmatrix}
+```
+
+The entry in row $i$ and column $j$ of $A^3$ is **row $i$ of $A^2$ times column $j$ of $A$**:
+
+```math
+(A^3)_{ij} = b_{i1}\,a_{1j} + b_{i2}\,a_{2j} + b_{i3}\,a_{3j}
+```
+
+The script `scripts/matrix_power.py` computes $A^3 = A \cdot A^2$ instead. Both give the same matrix, because $A^2 \cdot A = (A \cdot A) \cdot A = A \cdot (A \cdot A) = A \cdot A^2$ (matrix multiplication is associative).
+
+## 6. The nine entries of $A^3$
+
+### Entry (1, 1): row 1 of $A^2$ times column 1 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{11} &= b_{11}\,a_{11} + b_{12}\,a_{21} + b_{13}\,a_{31} \\
+&= \tfrac{13}{72} \cdot 0 + \tfrac{1}{21} \cdot \tfrac{1}{4} + \tfrac{1}{10} \cdot \tfrac{1}{6} \\
+&= 0 + \tfrac{1}{84} + \tfrac{1}{60} \\
+&= \tfrac{1}{35} \approx 0.028571
+\end{aligned}
+```
+
+### Entry (1, 2): row 1 of $A^2$ times column 2 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{12} &= b_{11}\,a_{12} + b_{12}\,a_{22} + b_{13}\,a_{32} \\
+&= \tfrac{13}{72} \cdot \tfrac{1}{2} + \tfrac{1}{21} \cdot 0 + \tfrac{1}{10} \cdot \tfrac{1}{7} \\
+&= \tfrac{13}{144} + 0 + \tfrac{1}{70} \\
+&= \tfrac{527}{5040} \approx 0.104563
+\end{aligned}
+```
+
+### Entry (1, 3): row 1 of $A^2$ times column 3 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{13} &= b_{11}\,a_{13} + b_{12}\,a_{23} + b_{13}\,a_{33} \\
+&= \tfrac{13}{72} \cdot \tfrac{1}{3} + \tfrac{1}{21} \cdot \tfrac{1}{5} + \tfrac{1}{10} \cdot 0 \\
+&= \tfrac{13}{216} + \tfrac{1}{105} + 0 \\
+&= \tfrac{527}{7560} \approx 0.069709
+\end{aligned}
+```
+
+### Entry (2, 1): row 2 of $A^2$ times column 1 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{21} &= b_{21}\,a_{11} + b_{22}\,a_{21} + b_{23}\,a_{31} \\
+&= \tfrac{1}{30} \cdot 0 + \tfrac{43}{280} \cdot \tfrac{1}{4} + \tfrac{1}{12} \cdot \tfrac{1}{6} \\
+&= 0 + \tfrac{43}{1120} + \tfrac{1}{72} \\
+&= \tfrac{527}{10080} \approx 0.052282
+\end{aligned}
+```
+
+### Entry (2, 2): row 2 of $A^2$ times column 2 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{22} &= b_{21}\,a_{12} + b_{22}\,a_{22} + b_{23}\,a_{32} \\
+&= \tfrac{1}{30} \cdot \tfrac{1}{2} + \tfrac{43}{280} \cdot 0 + \tfrac{1}{12} \cdot \tfrac{1}{7} \\
+&= \tfrac{1}{60} + 0 + \tfrac{1}{84} \\
+&= \tfrac{1}{35} \approx 0.028571
+\end{aligned}
+```
+
+### Entry (2, 3): row 2 of $A^2$ times column 3 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{23} &= b_{21}\,a_{13} + b_{22}\,a_{23} + b_{23}\,a_{33} \\
+&= \tfrac{1}{30} \cdot \tfrac{1}{3} + \tfrac{43}{280} \cdot \tfrac{1}{5} + \tfrac{1}{12} \cdot 0 \\
+&= \tfrac{1}{90} + \tfrac{43}{1400} + 0 \\
+&= \tfrac{527}{12600} \approx 0.041825
+\end{aligned}
+```
+
+### Entry (3, 1): row 3 of $A^2$ times column 1 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{31} &= b_{31}\,a_{11} + b_{32}\,a_{21} + b_{33}\,a_{31} \\
+&= \tfrac{1}{28} \cdot 0 + \tfrac{1}{12} \cdot \tfrac{1}{4} + \tfrac{53}{630} \cdot \tfrac{1}{6} \\
+&= 0 + \tfrac{1}{48} + \tfrac{53}{3780} \\
+&= \tfrac{527}{15120} \approx 0.034854
+\end{aligned}
+```
+
+### Entry (3, 2): row 3 of $A^2$ times column 2 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{32} &= b_{31}\,a_{12} + b_{32}\,a_{22} + b_{33}\,a_{32} \\
+&= \tfrac{1}{28} \cdot \tfrac{1}{2} + \tfrac{1}{12} \cdot 0 + \tfrac{53}{630} \cdot \tfrac{1}{7} \\
+&= \tfrac{1}{56} + 0 + \tfrac{53}{4410} \\
+&= \tfrac{527}{17640} \approx 0.029875
+\end{aligned}
+```
+
+### Entry (3, 3): row 3 of $A^2$ times column 3 of $A$
+
+```math
+\begin{aligned}
+(A^3)_{33} &= b_{31}\,a_{13} + b_{32}\,a_{23} + b_{33}\,a_{33} \\
+&= \tfrac{1}{28} \cdot \tfrac{1}{3} + \tfrac{1}{12} \cdot \tfrac{1}{5} + \tfrac{53}{630} \cdot 0 \\
+&= \tfrac{1}{84} + \tfrac{1}{60} + 0 \\
+&= \tfrac{1}{35} \approx 0.028571
+\end{aligned}
+```
+
+## 7. Result
+
+With exact fractions:
+
+```math
+A^3 = \begin{pmatrix} \tfrac{1}{35} & \tfrac{527}{5040} & \tfrac{527}{7560} \\ \tfrac{527}{10080} & \tfrac{1}{35} & \tfrac{527}{12600} \\ \tfrac{527}{15120} & \tfrac{527}{17640} & \tfrac{1}{35} \end{pmatrix}
+```
+
+In decimals:
+
+```math
+A^3 \approx \begin{pmatrix} 0.028571 & 0.104563 & 0.069709 \\ 0.052282 & 0.028571 & 0.041825 \\ 0.034854 & 0.029875 & 0.028571 \end{pmatrix}
+```
+
+These values match the output of `scripts/matrix_power.py` for $n = 3$, saved in [results/A_power_3.txt](../results/A_power_3.txt).
+
+## 8. Comparing $A^2$ and $A^3$
+
+### The values side by side
+
+| Entry | $A^2$ | $A^3$ | Change |
+|---|---|---|---|
+| (1, 1) | $\tfrac{13}{72} \approx 0.180556$ | $\tfrac{1}{35} \approx 0.028571$ | smaller |
+| (1, 2) | $\tfrac{1}{21} \approx 0.047619$ | $\tfrac{527}{5040} \approx 0.104563$ | bigger |
+| (1, 3) | $\tfrac{1}{10} \approx 0.100000$ | $\tfrac{527}{7560} \approx 0.069709$ | smaller |
+| (2, 1) | $\tfrac{1}{30} \approx 0.033333$ | $\tfrac{527}{10080} \approx 0.052282$ | bigger |
+| (2, 2) | $\tfrac{43}{280} \approx 0.153571$ | $\tfrac{1}{35} \approx 0.028571$ | smaller |
+| (2, 3) | $\tfrac{1}{12} \approx 0.083333$ | $\tfrac{527}{12600} \approx 0.041825$ | smaller |
+| (3, 1) | $\tfrac{1}{28} \approx 0.035714$ | $\tfrac{527}{15120} \approx 0.034854$ | smaller |
+| (3, 2) | $\tfrac{1}{12} \approx 0.083333$ | $\tfrac{527}{17640} \approx 0.029875$ | smaller |
+| (3, 3) | $\tfrac{53}{630} \approx 0.084127$ | $\tfrac{1}{35} \approx 0.028571$ | smaller |
+
+## 9. Sources
 
 - The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result.

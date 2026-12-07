@@ -21,6 +21,7 @@ A = \begin{pmatrix}
 - [definitions/](definitions/): the definitions used in the project (matrices, identity matrix, matrix powers).
 - [scripts/](scripts/): the Python scripts.
 - [results/](results/): the numerical results saved by the scripts.
+- [numerical_analysis/](numerical_analysis/): calculations worked out by hand, step by step (for example $A^2$ entry by entry).
 - [docs_english/](docs_english/), [docs_french/](docs_french/), [docs_spanish/](docs_spanish/): explanations of the project and the scripts in English, French and Spanish.
 
 ## How to run the project

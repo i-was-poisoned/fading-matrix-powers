@@ -433,9 +433,24 @@ Two points matter in how this is stated:
 - **The bound is on the largest entry, not on each entry.** A single entry can grow from one power to the next: $(1, 2)$ grew from $A^2$ to $A^3$, and $(1, 1)$ and $(2, 2)$ grew from $A^3$ to $A^4$. This does not matter: an entry that grows is still at most the new largest entry $m_k$, which is itself at most $x \, m_{k-1}$. What must not grow is the largest entry.
 - **$x$ must be the same at every step.** If the factor depended on $k$ and got closer and closer to $1$, the entries could shrink less and less and stop short of $0$.
 
-### Next step
+### Next step: from evidence to proof
 
-Find such a number $x < 1$ for the matrix $A$.
+So far, we have gathered evidence and laid the foundations. The table above shows that the largest entry decreases for the powers we computed, but checking the powers one by one can never cover all of them: there are infinitely many values of $k$. From here on, the argument has to be theoretical.
+
+To prove the bound for every $k$, we take a general power $A^{k-1}$ and use only two facts about it:
+
+1. all its entries are nonnegative;
+2. its largest entry is $m_{k-1}$.
+
+From these two facts alone, we must show that the largest entry of the next power, $A^k = A^{k-1} \cdot A$, satisfies
+
+```math
+m_k \leq x \, m_{k-1}
+```
+
+for one fixed number $x$ with $0 \leq x < 1$, the same for every $k$.
+
+Because $k$ is arbitrary, this single argument covers every step at once. It turns "true for the first four powers" into "true for every $k$".
 
 ## 12. Sources
 

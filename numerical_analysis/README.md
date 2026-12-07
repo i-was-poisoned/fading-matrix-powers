@@ -1,6 +1,6 @@
 # Numerical analysis
 
-This page works through the numbers by hand, in order, with exact fractions: first it computes $A^2 = A \cdot A$ entry by entry and compares it with $A$, then it computes $A^3 = A^2 \cdot A$ entry by entry and compares it with $A^2$.
+This page works through the numbers by hand, in order, with exact fractions: first it computes $A^2 = A \cdot A$ entry by entry and compares it with $A$, then it computes $A^3 = A^2 \cdot A$ entry by entry and compares it with $A^2$. Finally, it takes $A^4$ from an online calculator and compares it with $A^3$.
 
 ## 1. The rule
 
@@ -324,6 +324,74 @@ These values match the output of `scripts/matrix_power.py` for $n = 3$, saved in
 | (3, 2) | $\tfrac{1}{12} \approx 0.083333$ | $\tfrac{527}{17640} \approx 0.029875$ | smaller |
 | (3, 3) | $\tfrac{53}{630} \approx 0.084127$ | $\tfrac{1}{35} \approx 0.028571$ | smaller |
 
-## 9. Sources
+## 9. $A^4$ from the online calculator
 
-- The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result.
+$A^4 = A^3 \cdot A$ was not computed by hand here. It was obtained with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/):
+
+![A^4 computed with the online matrix calculator](images/A_power_4_calculator.png)
+
+With exact fractions:
+
+```math
+A^4 = \begin{pmatrix} \tfrac{6851}{181440} & \tfrac{1283}{52920} & \tfrac{767}{25200} \\ \tfrac{1067}{75600} & \tfrac{22661}{705600} & \tfrac{3499}{151200} \\ \tfrac{863}{70560} & \tfrac{4553}{211680} & \tfrac{27931}{1587600} \end{pmatrix}
+```
+
+In decimals:
+
+```math
+A^4 \approx \begin{pmatrix} 0.037759 & 0.024244 & 0.030437 \\ 0.014114 & 0.032116 & 0.023142 \\ 0.012231 & 0.021509 & 0.017593 \end{pmatrix}
+```
+
+## 10. Comparing $A^3$ and $A^4$
+
+### The values side by side
+
+| Entry | $A^3$ | $A^4$ | Change |
+|---|---|---|---|
+| (1, 1) | $\tfrac{1}{35} \approx 0.028571$ | $\tfrac{6851}{181440} \approx 0.037759$ | bigger |
+| (1, 2) | $\tfrac{527}{5040} \approx 0.104563$ | $\tfrac{1283}{52920} \approx 0.024244$ | smaller |
+| (1, 3) | $\tfrac{527}{7560} \approx 0.069709$ | $\tfrac{767}{25200} \approx 0.030437$ | smaller |
+| (2, 1) | $\tfrac{527}{10080} \approx 0.052282$ | $\tfrac{1067}{75600} \approx 0.014114$ | smaller |
+| (2, 2) | $\tfrac{1}{35} \approx 0.028571$ | $\tfrac{22661}{705600} \approx 0.032116$ | bigger |
+| (2, 3) | $\tfrac{527}{12600} \approx 0.041825$ | $\tfrac{3499}{151200} \approx 0.023142$ | smaller |
+| (3, 1) | $\tfrac{527}{15120} \approx 0.034854$ | $\tfrac{863}{70560} \approx 0.012231$ | smaller |
+| (3, 2) | $\tfrac{527}{17640} \approx 0.029875$ | $\tfrac{4553}{211680} \approx 0.021509$ | smaller |
+| (3, 3) | $\tfrac{1}{35} \approx 0.028571$ | $\tfrac{27931}{1587600} \approx 0.017593$ | smaller |
+
+## 11. Towards a proof: bounding the entries
+
+### What the numbers show
+
+Running `scripts/matrix_power.py` with a large $n$ shows the entries getting very close to $0$: for $n = 50$ they are all around $10^{-15}$ (see [results/A_power_50.txt](../results/A_power_50.txt)). This is evidence, not a proof: computing $A^n$ for some values of $n$ cannot show what happens for every $n$.
+
+What has to be proved is that $A^k$ tends to the zero matrix, that is, every entry of $A^k$ tends to $0$ as $k \to +\infty$.
+
+### The idea: bound the entries
+
+Let $m_k$ be the largest entry of $A^k$. The plan is to find a number $x$ with $0 \leq x < 1$ such that every multiplication $A^k = A^{k-1} \cdot A$ shrinks the largest entry by at least the factor $x$:
+
+```math
+m_k \leq x \, m_{k-1} \quad \text{for every } k \geq 2
+```
+
+If such an $x$ exists, then applying this bound again and again gives
+
+```math
+m_k \leq x \, m_{k-1} \leq x^2 \, m_{k-2} \leq \cdots \leq x^{k-1} \, m_1
+```
+
+and since $0 \leq x < 1$, $x^{k-1} \to 0$. Every entry of $A^k$ is between $0$ and $m_k$, so every entry tends to $0$.
+
+Three points matter in how this is stated:
+
+- **"At least" the factor $x$, not "at most".** The new largest entry is at most $x$ times the previous one. Shrinking by "at most" a factor would allow the entries to barely shrink at all.
+- **The bound is on the largest entry, not on each entry.** A single entry can grow from one power to the next: $(1, 2)$ grew from $A^2$ to $A^3$, and $(1, 1)$ and $(2, 2)$ grew from $A^3$ to $A^4$. What must not grow is the largest entry, and it must shrink by the factor $x$.
+- **$x$ must be the same at every step.** If the factor depended on $k$ and got closer and closer to $1$, the entries could shrink less and less and stop short of $0$.
+
+### Next step
+
+Find such a number $x < 1$ for the matrix $A$.
+
+## 12. Sources
+
+- The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result. $A^4$ in section 9 was taken from the same calculator.

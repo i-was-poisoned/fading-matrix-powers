@@ -366,6 +366,24 @@ Running `scripts/matrix_power.py` with a large $n$ shows the entries getting ver
 
 What has to be proved is that $A^k$ tends to the zero matrix, that is, every entry of $A^k$ tends to $0$ as $k \to +\infty$.
 
+### The largest entry of each computed power
+
+The table below gives the largest entry $m_k$ of every power computed so far: $k = 0, 1, 2, 3, 10, 50$ from the [results/](../results/) folder, and $k = 4$ from the online calculator (section 9). The last column shows how much the largest entry shrinks from one power to the next.
+
+| $k$ | Largest entry $m_k$ | Position | Decimal | Ratio $m_k / m_{k-1}$ |
+|---|---|---|---|---|
+| 0 | $1$ | (1, 1), (2, 2), (3, 3) | $1$ | – |
+| 1 | $\tfrac{1}{2}$ | (1, 2) | $0.5$ | $0.5$ |
+| 2 | $\tfrac{13}{72}$ | (1, 1) | $\approx 0.180556$ | $\approx 0.361$ |
+| 3 | $\tfrac{527}{5040}$ | (1, 2) | $\approx 0.104563$ | $\approx 0.579$ |
+| 4 | $\tfrac{6851}{181440}$ | (1, 1) | $\approx 0.037759$ | $\approx 0.361$ |
+| 10 | – | (1, 2) | $\approx 6.497568 \times 10^{-4}$ | – |
+| 50 | – | (1, 2) | $\approx 1.924893 \times 10^{-15}$ | – |
+
+- For $k = 0$, $A^0$ is the identity matrix, so the largest entry is $1$, on the three diagonal positions.
+- For $k = 10$ and $k = 50$, the exact fractions are very long, so only the decimals are given.
+- The ratio needs the previous power, and $A^9$ and $A^{49}$ were not computed, so the ratio is left empty for $k = 10$ and $k = 50$.
+
 ### The idea: bound the entries
 
 Let $m_k$ be the largest entry of $A^k$. Every entry of $A^k$ is between $0$ and $m_k$, so if $m_k$ tends to $0$, all the entries are squeezed to $0$ with it: one number to control instead of nine. Focusing on the largest entry is therefore a strategy we choose. It is not a fact we know yet, and it still has to be proved for $A$.

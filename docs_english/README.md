@@ -1,4 +1,17 @@
-# Fading matrix powers: what we have done so far
+# Fading matrix powers: project guide (English)
+
+This guide explains the whole project in English, in the order it should be read. The main folders of the project are in English, so sections 6 and 7 link to them directly.
+
+**Reading order:**
+
+1. [Definitions](#1-definitions) and [the problem](#2-the-problem)
+2. [The script](#4-a-script-to-compute-an) ([function-by-function explanation](scripts.md)) and its [results](../results/)
+3. [Numerical observations](#5-numerical-observations)
+4. [Numerical analysis](../numerical_analysis/): the first powers worked out by hand
+5. [Proof](../proof/): $A^k$ tends to the zero matrix
+6. [Result](#8-result)
+
+Other languages: [Français](../docs_french/) · [Español](../docs_spanish/)
 
 ## 1. Definitions
 
@@ -115,3 +128,31 @@ A^50 =
   1.022582e-15    1.320374e-15    1.175876e-15
   7.669146e-16    9.902520e-16    8.818815e-16
 ```
+
+## 6. Numerical analysis
+
+The [numerical analysis](../numerical_analysis/) works through the first powers of $A$ by hand, with exact fractions:
+
+- $A^2$ and $A^3$ entry by entry, each compared with the previous power;
+- $A^4$ from an online calculator, compared with $A^3$;
+- the largest entry of each computed power.
+
+It ends by explaining why the numbers are evidence but not a proof, and points to the proof.
+
+## 7. Proof
+
+The [proof](../proof/) shows that the largest entry $m_k$ of $A^k$ satisfies
+
+```math
+m_k \leq \frac{9}{14} \, m_{k-1}
+```
+
+at every step, using only the facts that the entries of $A^{k-1}$ are nonnegative and that its largest entry is $m_{k-1}$. The factor $\tfrac{9}{14}$ is the largest column sum of $A$.
+
+## 8. Result
+
+```math
+0 \leq (A^k)_{ij} \leq \frac12 \left(\frac{9}{14}\right)^{k-1} \xrightarrow[k \to +\infty]{} 0
+```
+
+so $A^k$ tends to the zero matrix as $k \to +\infty$.

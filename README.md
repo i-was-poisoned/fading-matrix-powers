@@ -1,7 +1,5 @@
 # fading-matrix-powers
 
-The definitions used here (square matrices, the identity matrix, matrix powers) are in [definitions/matrices.md](definitions/matrices.md).
-
 ## The problem
 
 Let $A$ be the following $3 \times 3$ matrix:
@@ -16,21 +14,25 @@ A = \begin{pmatrix}
 
 **Goal:** describe the behaviour of $A^k$ as $k$ increases indefinitely, that is, as $k \to +\infty$.
 
-## Project structure
+## How to read this project
 
-- [definitions/](definitions/): the definitions used in the project (matrices, identity matrix, matrix powers).
-- [scripts/](scripts/): the Python scripts.
-- [results/](results/): the numerical results saved by the scripts.
-- [numerical_analysis/](numerical_analysis/): calculations worked out by hand, step by step (for example $A^2$ entry by entry).
-- [docs_english/](docs_english/), [docs_french/](docs_french/), [docs_spanish/](docs_spanish/): explanations of the project and the scripts in English, French and Spanish.
+Read the folders in this order. Each step builds on the previous one.
 
-## How to run the project
+1. **[definitions/](definitions/)**: start here. The definitions used in the project: matrices, the identity matrix and matrix powers.
+2. **[scripts/](scripts/)**: run the script `matrix_power.py` (see [How to run the script](#how-to-run-the-script) below) to compute $A^n$ for any $n$ and see how the entries change as $n$ grows.
+3. **[results/](results/)**: the outputs saved by the script, one file per $n$. Check them after running the script.
+4. **[numerical_analysis/](numerical_analysis/)**: the first powers of $A$ worked out by hand, step by step: $A^2$ and $A^3$ entry by entry, $A^4$ from an online calculator, the comparison between consecutive powers, and the largest entry of each power. It ends by explaining why the numbers are not enough and a proof is needed.
+5. **[proof/](proof/)**: the proof that $A^k$ tends to the zero matrix, for every $k$.
+
+## Result
+
+$A^k$ tends to the zero matrix as $k \to +\infty$. The largest entry of $A^k$ is at most $\tfrac12 \left(\tfrac{9}{14}\right)^{k-1}$, which tends to $0$. The full argument is in [proof/](proof/).
+
+## How to run the script
 
 You need Python 3. No extra packages are required.
 
-From the project folder, run the scripts in the order below. Each script asks for its input once it is running.
-
-### 1. `matrix_power.py`
+From the project folder, run:
 
 ```
 python scripts/matrix_power.py
@@ -47,4 +49,12 @@ Saved to results/A_power_5.txt
 
 Run it several times, choosing a larger $n$ each time (for example 1, 5, 10, 50, 100), and compare the outputs to see how the entries of $A^n$ change as $n$ grows. Every result is kept in [results/](results/), so you can compare them later too.
 
-A function-by-function explanation of the scripts is available in [English](docs_english/scripts.md), [French](docs_french/scripts.md) and [Spanish](docs_spanish/scripts.md).
+## Other languages
+
+The whole project is also explained, in the same reading order, in:
+
+- **English:** [docs_english/](docs_english/)
+- **Français :** [docs_french/](docs_french/)
+- **Español:** [docs_spanish/](docs_spanish/)
+
+Each of these folders also explains the script function by function (`scripts.md`).

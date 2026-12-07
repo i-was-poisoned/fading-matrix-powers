@@ -1,4 +1,17 @@
-# Potencias evanescentes de una matriz: lo que hemos hecho hasta ahora
+# Potencias evanescentes de una matriz: guía del proyecto (español)
+
+Esta guía explica todo el proyecto en español, en el orden en que debe leerse.
+
+**Orden de lectura:**
+
+1. [Definiciones](#1-definiciones) y [el problema](#2-el-problema)
+2. [El script](#4-un-script-para-calcular-an) ([explicación función por función](scripts.md)) y sus [resultados](../results/)
+3. [Observaciones numéricas](#5-observaciones-numéricas)
+4. [Análisis numérico](numerical_analysis.md): las primeras potencias calculadas a mano
+5. [Demostración](proof.md): $A^k$ tiende a la matriz nula
+6. [Resultado](#8-resultado)
+
+Otros idiomas: [English](../docs_english/) · [Français](../docs_french/)
 
 ## 1. Definiciones
 
@@ -115,3 +128,31 @@ A^50 =
   1.022582e-15    1.320374e-15    1.175876e-15
   7.669146e-16    9.902520e-16    8.818815e-16
 ```
+
+## 6. Análisis numérico
+
+El [análisis numérico](numerical_analysis.md) calcula a mano las primeras potencias de $A$, con fracciones exactas:
+
+- $A^2$ y $A^3$ entrada por entrada, cada una comparada con la potencia anterior;
+- $A^4$ obtenida con una calculadora en línea, comparada con $A^3$;
+- la entrada más grande de cada potencia calculada.
+
+Termina explicando por qué los números son indicios pero no una demostración, y remite a la demostración.
+
+## 7. Demostración
+
+La [demostración](proof.md) muestra que la entrada más grande $m_k$ de $A^k$ cumple
+
+```math
+m_k \leq \frac{9}{14} \, m_{k-1}
+```
+
+en cada paso, usando solo que las entradas de $A^{k-1}$ son no negativas y que su entrada más grande es $m_{k-1}$. El factor $\tfrac{9}{14}$ es la mayor suma de una columna de $A$.
+
+## 8. Resultado
+
+```math
+0 \leq (A^k)_{ij} \leq \frac12 \left(\frac{9}{14}\right)^{k-1} \xrightarrow[k \to +\infty]{} 0
+```
+
+así que $A^k$ tiende a la matriz nula cuando $k \to +\infty$.

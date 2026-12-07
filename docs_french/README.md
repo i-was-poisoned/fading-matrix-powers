@@ -1,4 +1,17 @@
-# Puissances évanescentes d'une matrice : ce que nous avons fait jusqu'ici
+# Puissances évanescentes d'une matrice : guide du projet (français)
+
+Ce guide explique tout le projet en français, dans l'ordre où il doit être lu.
+
+**Ordre de lecture :**
+
+1. [Définitions](#1-définitions) et [le problème](#2-le-problème)
+2. [Le script](#4-un-script-pour-calculer-an) ([explication fonction par fonction](scripts.md)) et ses [résultats](../results/)
+3. [Observations numériques](#5-observations-numériques)
+4. [Analyse numérique](numerical_analysis.md) : les premières puissances calculées à la main
+5. [Démonstration](proof.md) : $A^k$ tend vers la matrice nulle
+6. [Résultat](#8-résultat)
+
+Autres langues : [English](../docs_english/) · [Español](../docs_spanish/)
 
 ## 1. Définitions
 
@@ -115,3 +128,31 @@ A^50 =
   1.022582e-15    1.320374e-15    1.175876e-15
   7.669146e-16    9.902520e-16    8.818815e-16
 ```
+
+## 6. Analyse numérique
+
+L'[analyse numérique](numerical_analysis.md) calcule à la main les premières puissances de $A$, avec des fractions exactes :
+
+- $A^2$ et $A^3$ coefficient par coefficient, chacune comparée à la puissance précédente ;
+- $A^4$ obtenu avec un calculateur en ligne, comparé à $A^3$ ;
+- le plus grand coefficient de chaque puissance calculée.
+
+Elle se termine en expliquant pourquoi les nombres sont des indices mais pas une démonstration, et renvoie à la démonstration.
+
+## 7. Démonstration
+
+La [démonstration](proof.md) montre que le plus grand coefficient $m_k$ de $A^k$ vérifie
+
+```math
+m_k \leq \frac{9}{14} \, m_{k-1}
+```
+
+à chaque étape, en utilisant seulement le fait que les coefficients de $A^{k-1}$ sont positifs ou nuls et que son plus grand coefficient est $m_{k-1}$. Le facteur $\tfrac{9}{14}$ est la plus grande somme d'une colonne de $A$.
+
+## 8. Résultat
+
+```math
+0 \leq (A^k)_{ij} \leq \frac12 \left(\frac{9}{14}\right)^{k-1} \xrightarrow[k \to +\infty]{} 0
+```
+
+donc $A^k$ tend vers la matrice nulle lorsque $k \to +\infty$.

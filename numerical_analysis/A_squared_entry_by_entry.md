@@ -135,3 +135,7 @@ A^2 \approx \begin{pmatrix} 0.180556 & 0.047619 & 0.100000 \\ 0.033333 & 0.15357
 ```
 
 These values match the output of `scripts/matrix_power.py` for $n = 2$, saved in [results/A_power_2.txt](../results/A_power_2.txt).
+
+## Sources
+
+- The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result.

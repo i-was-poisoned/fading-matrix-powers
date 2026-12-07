@@ -400,7 +400,33 @@ If such an $x$ exists, then applying this bound again and again gives
 m_k \leq x \, m_{k-1} \leq x^2 \, m_{k-2} \leq \cdots \leq x^{k-1} \, m_1
 ```
 
-and since $0 \leq x < 1$, $x^{k-1} \to 0$. Every entry of $A^k$ is between $0$ and $m_k$, so every entry tends to $0$.
+#### Why the power of $x$ is $k - 1$
+
+The bound $m_k \leq x \, m_{k-1}$ holds at every step, so it can be applied again to $m_{k-1}$, then to $m_{k-2}$, and so on. Each time it is applied, one more factor $x$ appears.
+
+For example, with $k = 4$, the bound gives one inequality for each step:
+
+```math
+m_4 \leq x \, m_3, \qquad m_3 \leq x \, m_2, \qquad m_2 \leq x \, m_1
+```
+
+Substituting each one into the previous one:
+
+```math
+m_4 \leq x \, m_3 \leq x \, (x \, m_2) = x^2 \, m_2 \leq x^2 \, (x \, m_1) = x^3 \, m_1
+```
+
+1. $m_4 \leq x \, m_3$: one factor $x$.
+2. $m_3$ is replaced by the larger value $x \, m_2$: two factors, $x^2$.
+3. $m_2$ is replaced by the larger value $x \, m_1$: three factors, $x^3$.
+
+Going from $m_k$ down to $m_1$ takes $k - 1$ steps ($k \to k-1 \to \cdots \to 1$), and each step adds one factor $x$. This gives $x^{k-1}$. The chain stops at $m_1$ because it is a known number: $m_1 = \tfrac12$, the largest entry of $A$. So $m_k \leq \tfrac12 \, x^{k-1}$.
+
+Replacing $m_3$ by the larger value $x \, m_2$ inside $x \, m_3$ keeps the inequality true only because $x \geq 0$: multiplying both sides of an inequality by a negative number would reverse it. This is why $x$ is required to satisfy $0 \leq x < 1$. The condition $x < 1$ is what makes $x^{k-1}$ tend to $0$ as $k$ grows: for example, $0.6^{10} \approx 0.006$ and $0.6^{50} \approx 8 \times 10^{-12}$.
+
+#### Conclusion of the plan
+
+Since $0 \leq x < 1$, $x^{k-1} \to 0$, so $m_k \to 0$. Every entry of $A^k$ is between $0$ and $m_k$, so every entry tends to $0$.
 
 Two points matter in how this is stated:
 

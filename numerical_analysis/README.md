@@ -483,6 +483,46 @@ A^k = A^{k-1} \cdot A =
 
 Each entry has two terms instead of three, because the diagonal entries of $A$ are $0$. For example, entry $(1, 1)$ is $c_{11} \cdot 0 + c_{12} \cdot \tfrac14 + c_{13} \cdot \tfrac16$.
 
+The same step, worked out by hand:
+
+![Step 1 worked out in the notebook](images/proof_step1_notebook.png)
+
+### Step 2: bounding every entry of $A^k$
+
+Every $c_{ij}$ is at most $m_{k-1}$, and every $c_{ij}$ is divided by a positive number, so each term can be replaced by the same term with $m_{k-1}$ in place of $c_{ij}$ without breaking the inequality. In each column of $A^k$, the denominators are the same in all three rows, which gives one bound per column:
+
+```math
+\begin{aligned}
+\text{column 1:} \quad & \frac{c_{i2}}{4} + \frac{c_{i3}}{6} \leq \frac{m_{k-1}}{4} + \frac{m_{k-1}}{6} = \frac{5}{12} \, m_{k-1} \\[2mm]
+\text{column 2:} \quad & \frac{c_{i1}}{2} + \frac{c_{i3}}{7} \leq \frac{m_{k-1}}{2} + \frac{m_{k-1}}{7} = \frac{9}{14} \, m_{k-1} \\[2mm]
+\text{column 3:} \quad & \frac{c_{i1}}{3} + \frac{c_{i2}}{5} \leq \frac{m_{k-1}}{3} + \frac{m_{k-1}}{5} = \frac{8}{15} \, m_{k-1}
+\end{aligned}
+```
+
+for every row $i = 1, 2, 3$. The three factors are the column sums of $A$:
+
+```math
+\frac{5}{12} \approx 0.417, \qquad \frac{9}{14} \approx 0.643, \qquad \frac{8}{15} \approx 0.533
+```
+
+The largest of the three is $\tfrac{9}{14}$, so every entry of $A^k$, in any column, is at most $\tfrac{9}{14} \, m_{k-1}$.
+
+The same step, worked out by hand for row 1 (the same logic applies to the other two rows):
+
+![Step 2 worked out in the notebook](images/proof_step2_notebook.png)
+
+### Step 3: conclusion of the bound
+
+$m_k$ is the largest entry of $A^k$, so it is one of these nine entries. By Step 2, it satisfies the same bound:
+
+```math
+m_k \leq \frac{9}{14} \, m_{k-1}
+```
+
+This was shown for an arbitrary $k$, using only the two facts about $A^{k-1}$ (its entries are nonnegative, and its largest entry is $m_{k-1}$). So the bound holds for every $k \geq 2$, with the same factor $\tfrac{9}{14}$ at every step.
+
+This is exactly the bound required in "The idea: bound the entries", with $x = \tfrac{9}{14}$, which satisfies $0 \leq x < 1$.
+
 ## 12. Sources
 
 - The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result. $A^4$ in section 9 was taken from the same calculator.

@@ -452,6 +452,37 @@ for one fixed number $x$ with $0 \leq x < 1$, the same for every $k$.
 
 Because $k$ is arbitrary, this single argument covers every step at once. It turns "true for the first four powers" into "true for every $k$".
 
+### Step 1: the entries of $A^k$ in terms of $A^{k-1}$
+
+Let the entries of the general power $A^{k-1}$ be $c_{ij}$, and let $A$ be the original matrix:
+
+```math
+A^{k-1} = \begin{pmatrix} c_{11} & c_{12} & c_{13} \\ c_{21} & c_{22} & c_{23} \\ c_{31} & c_{32} & c_{33} \end{pmatrix},
+\qquad
+A = \begin{pmatrix} 0 & \tfrac12 & \tfrac13 \\ \tfrac14 & 0 & \tfrac15 \\ \tfrac16 & \tfrac17 & 0 \end{pmatrix}
+```
+
+The only facts used about $A^{k-1}$ are the two from the previous subsection. Since $m_{k-1}$ is the largest entry, every entry is at most $m_{k-1}$, wherever the largest entry is:
+
+```math
+0 \leq c_{ij} \leq m_{k-1} \quad \text{for all } i, j
+```
+
+There is no need to know which entry is the largest: only the fact that no entry is bigger than $m_{k-1}$ is used.
+
+Multiplying $A^{k-1}$ by $A$ (row $i$ of $A^{k-1}$ times column $j$ of $A$) gives the next power:
+
+```math
+A^k = A^{k-1} \cdot A =
+\begin{pmatrix}
+\dfrac{c_{12}}{4} + \dfrac{c_{13}}{6} & \dfrac{c_{11}}{2} + \dfrac{c_{13}}{7} & \dfrac{c_{11}}{3} + \dfrac{c_{12}}{5} \\[2mm]
+\dfrac{c_{22}}{4} + \dfrac{c_{23}}{6} & \dfrac{c_{21}}{2} + \dfrac{c_{23}}{7} & \dfrac{c_{21}}{3} + \dfrac{c_{22}}{5} \\[2mm]
+\dfrac{c_{32}}{4} + \dfrac{c_{33}}{6} & \dfrac{c_{31}}{2} + \dfrac{c_{33}}{7} & \dfrac{c_{31}}{3} + \dfrac{c_{32}}{5}
+\end{pmatrix}
+```
+
+Each entry has two terms instead of three, because the diagonal entries of $A$ are $0$. For example, entry $(1, 1)$ is $c_{11} \cdot 0 + c_{12} \cdot \tfrac14 + c_{13} \cdot \tfrac16$.
+
 ## 12. Sources
 
 - The product $A \cdot A$ was also computed with the online calculator [Matrix multiplication (matrix.reshish.com)](https://matrix.reshish.com/matrix-multiplication/), which gives the same result. $A^4$ in section 9 was taken from the same calculator.
